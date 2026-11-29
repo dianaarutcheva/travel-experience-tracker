@@ -78,5 +78,18 @@
             android:textSize="18sp"
             app:strokeColor="#B32635"
             app:strokeWidth="1dp" />
+
+        <!-- Open the map of saved travel experiences. -->
+        <Button
+            android:id="@+id/viewMapButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="#FFF8F5"
+            android:text="View Map"
+            android:textColor="#B32635"
+            android:textSize="18sp"
+            app:strokeColor="#B32635"
+            app:strokeWidth="1dp" />
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>
