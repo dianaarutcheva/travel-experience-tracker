@@ -6,4 +6,10 @@
     </style>
 
     <style name="Theme.TravelExperienceTracker" parent="Base.Theme.TravelExperienceTracker" />
+
+    <style name="Theme.TravelExperienceTracker.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FFF8F5</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_airplane</item>
+        <item name="postSplashScreenTheme">@style/Theme.TravelExperienceTracker</item>
+    </style>
 </resources>
