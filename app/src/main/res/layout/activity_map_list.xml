@@ -57,7 +57,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginBottom="12dp"
-        android:backgroundTint="#B32635"
+        android:backgroundTint="@color/menu_accent"
         android:text="Back to Menu"
         android:textColor="#FFFFFF"
         app:layout_constraintStart_toStartOf="parent"
