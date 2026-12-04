@@ -63,11 +63,8 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
         val returnButton =
             findViewById<Button>(R.id.returnButton) // Back to menu
 
-        returnButton.setOnClickListener {  // Open the main menu when the button is clicked
-
-            startActivity(
-                Intent(this, MainActivity::class.java)
-            )
+        returnButton.setOnClickListener {
+            finish()
         }
     }
 
