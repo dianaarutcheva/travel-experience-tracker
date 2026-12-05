@@ -11,10 +11,14 @@ import timber.log.Timber
 import android.net.Uri
 import android.widget.ImageView
 
+
+// Lets the activity decide what to do when a row is tapped or long-pressed.
 interface OnExperienceListener {
     fun onExperienceClick(experience: TravelExperienceModel)
     fun onExperienceLongClick(experience: TravelExperienceModel): Boolean
 }
+
+// Fills the list rows with experience details and passes row actions to the activity
 class TravelExperienceAdapter(
     private var experiences: List<TravelExperienceModel>,
     private val listener: OnExperienceListener
@@ -48,7 +52,7 @@ class TravelExperienceAdapter(
 
 
 
-    // Creates the layout for one experience in the list and holds its text views and buttons
+    // Creates a row from the experience row layout
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -110,6 +114,7 @@ class TravelExperienceAdapter(
         }
 
         holder.itemView.setOnLongClickListener {
+            // Check which experience is in this row when the user taps it
             val selected = experiences.getOrNull(holder.bindingAdapterPosition)
                 ?: return@setOnLongClickListener false
             Timber.d("Experience row long-pressed, id=%s", selected.id)
