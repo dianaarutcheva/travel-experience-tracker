@@ -11,11 +11,15 @@ import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
 
+
+// Lets the user pick a location and sends its coordinates back to the form
 class MapPickerActivity : AppCompatActivity() {
     private lateinit var map: MapView
     private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
 
+
+    // Sets up the map, the starting pin and the confirm button
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -26,6 +30,7 @@ class MapPickerActivity : AppCompatActivity() {
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
 
+        // Use the coordinates sent by the form, or use the default starting location
         val lat = intent.getDoubleExtra("latitude", 52.245954)
         val lon = intent.getDoubleExtra("longitude", -7.139539)
         val start = GeoPoint(lat, lon)
@@ -36,11 +41,14 @@ class MapPickerActivity : AppCompatActivity() {
         showExistingMarkers()
 
         val receiver = object : MapEventsReceiver {
+            // Move the pin to where the user tapped
             override fun singleTapConfirmedHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
                 return true
             }
 
+
+            // Moves the pin to where the user pressed and held
             override fun longPressHelper(point: GeoPoint): Boolean {
                 setSelectedPoint(point)
                 return true
@@ -54,11 +62,13 @@ class MapPickerActivity : AppCompatActivity() {
                 .putExtra("latitude", point.latitude)
                 .putExtra("longitude", point.longitude)
 
-            setResult(RESULT_OK, result)
+            setResult(RESULT_OK, result)  // Send the chosen location back to the form
             finish()
         }
     }
 
+
+    // Saves the selected point and moves the pin to it
     private fun setSelectedPoint(point: GeoPoint) {
         selectedPoint = point
 
@@ -74,16 +84,22 @@ class MapPickerActivity : AppCompatActivity() {
         map.invalidate()
     }
 
+
+    // Resumes the map when the screen becomes active
     override fun onResume() {
         super.onResume()
         map.onResume()
     }
 
+
+    // Pauses the map when the screen loses focus
     override fun onPause() {
         map.onPause()
         super.onPause()
     }
 
+
+    // Adds pins for experiences that are already saved
     private fun showExistingMarkers() {
         val experiences = AppData.experiences.findAll()
 

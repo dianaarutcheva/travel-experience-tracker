@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Layout for one list row showing a travel experience's photo and details. -->
+
+
+<!-- Layout for one experience in the list. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -7,6 +11,8 @@
     android:orientation="vertical"
     android:padding="16dp">
 
+
+    <!-- Shows the experience photo or a placeholder. -->
     <ImageView
         android:id="@+id/experienceImage"
         android:layout_width="match_parent"
@@ -16,6 +22,7 @@
         android:scaleType="centerCrop" />
 
 
+    <!-- Shows the experience ID and title. -->
     <TextView
         android:id="@+id/titleText"
         android:layout_width="match_parent"
@@ -25,6 +32,8 @@
         android:textSize="20sp"
         android:textStyle="bold" />
 
+
+    <!-- Shows the experience description. -->
     <TextView
         android:id="@+id/descriptionText"
         android:layout_width="match_parent"
@@ -98,6 +107,8 @@
         android:textColor="@color/text_primary"
         android:textSize="14sp" />
 
+
+    <!-- Shows the saved latitude and longitude beside a pin icon. -->
     <TextView
         android:id="@+id/locationText"
         android:layout_width="match_parent"

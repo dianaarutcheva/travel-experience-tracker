@@ -1,4 +1,4 @@
-// Controls the screen where users add or edit a travel experience.
+// Controls the screen where users add or edit a travel experience
 package org.setu.travelexperiencetracker
 
 import android.os.Bundle
@@ -17,6 +17,8 @@ import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
 import android.content.Intent
 
+
+// Handles the form for adding or editing a travel experience
 class AddEditActivity : AppCompatActivity() {
 
     //  private lateinit var = its value is set later and can change
@@ -40,10 +42,14 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var imagePreview: ImageView
     private var selectedImageUri: Uri? = null
 
+
+
+    // Gets the selected photo and shows it in the form
     private val imagePicker =
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) {
                 try {
+                    // Keep access to the photo after restarting the app
                     contentResolver.takePersistableUriPermission(
                         uri,
                         android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
@@ -57,6 +63,10 @@ class AddEditActivity : AppCompatActivity() {
             }
         }
 
+
+
+
+    // Sets up the form, buttons, and pickers
     override fun onCreate(savedInstanceState: Bundle?) {  // Sets up the screen when Android creates it
         super.onCreate(savedInstanceState)
 
@@ -71,11 +81,14 @@ class AddEditActivity : AppCompatActivity() {
         imagePreview = findViewById(R.id.experienceImagePreview)
         latitudeInput = findViewById(R.id.latitudeInput)
         longitudeInput = findViewById(R.id.longitudeInput)
+
+
+        // Receives the chosen location and fills in the coordinate fields
         val mapPicker =
             registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
                 if (result.resultCode == RESULT_OK) {
                     val data = result.data ?: return@registerForActivityResult
-                    selectedLatitude = data.getDoubleExtra("latitude", 0.0)
+                    selectedLatitude = data.getDoubleExtra("latitude", 0.0) // Read the coordinates returned by the map
                     selectedLongitude = data.getDoubleExtra("longitude", 0.0)
 
                     selectedLatitude?.let {
@@ -231,7 +244,7 @@ class AddEditActivity : AppCompatActivity() {
     }
 
 
-    // Read the form, check the title and rating, then save the experience
+    // Validates the form and adds a new experience or updates an existing one
     private fun saveExperience() {
 
         // trim() removes spaces from the beginning and end of the text
@@ -280,7 +293,7 @@ class AddEditActivity : AppCompatActivity() {
                 rating = rating,
                 latitude = latitudeInput.text.toString().toDouble(),
                 longitude = longitudeInput.text.toString().toDouble(),
-                imageUri = selectedImageUri?.toString()
+                imageUri = selectedImageUri?.toString()  // Save the photo link so it can be shown later
             )
 
             experience.validate()

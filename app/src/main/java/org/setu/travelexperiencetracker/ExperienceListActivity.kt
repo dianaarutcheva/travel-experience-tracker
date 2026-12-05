@@ -16,7 +16,7 @@ import android.widget.EditText  // Access the search text field
 import androidx.core.widget.doAfterTextChanged // Detect when the user changes the search text
 
 
-// Controls the screen that displays, searches, edits and deletes experiences.
+// Shows the saved experiences and handles search, editing and deletion
 class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
 
     // Displays the scrolling list
@@ -32,7 +32,7 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
 
 
     // SEARCH
-    // Set up the screen's layout, list, search box and buttons
+    // Sets up the list, search box and Back to Menu button
     override fun onCreate(savedInstanceState: Bundle?) { // Bundle is a container for holding information
         super.onCreate(savedInstanceState)
 
@@ -64,7 +64,7 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
             findViewById<Button>(R.id.returnButton) // Back to menu
 
         returnButton.setOnClickListener {
-            finish()
+            finish() // Close the list and return to the existing main menu
         }
     }
 
@@ -104,11 +104,15 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
     }
 
 
+
+    // Opens the selected experience for editing when its row is tapped
     override fun onExperienceClick(experience: TravelExperienceModel) {
         Timber.d("Opening experience for edit, id=%s", experience.id)
         editExperience(experience)
     }
 
+
+    // Asks for confirmation when an experience is long-pressed
     override fun onExperienceLongClick(experience: TravelExperienceModel): Boolean {
         Timber.d("Showing delete confirmation, id=%s", experience.id)
 
@@ -118,7 +122,7 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
             .setNegativeButton(android.R.string.cancel, null)
             .setPositiveButton(R.string.delete_experience_action) { _, _ ->
                 Timber.d("Delete confirmed, id=%s", experience.id)
-                deleteExperience(experience)
+                deleteExperience(experience)  // Only delete the experience after the user confirms
             }
             .show()
 
@@ -128,8 +132,7 @@ class ExperienceListActivity : AppCompatActivity(), OnExperienceListener {
 
 
 
-
-
+    // Opens the edit form for this experienc
     private fun editExperience(experience: TravelExperienceModel) {
 
         val intent =  // Prepare to open the add/edit screen

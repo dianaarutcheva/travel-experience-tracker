@@ -1,7 +1,6 @@
 package org.setu.travelexperiencetracker.models
 
-// Holds the details of one travel experience
-// var = the value can change (be edited)
+// Stores the details, location and optional photo link for one travel experience
 data class TravelExperienceModel(
     var id: Long = 0L,                // Long means the ID is a whole number
     var title: String = "",
@@ -16,6 +15,9 @@ data class TravelExperienceModel(
     var imageUri: String? = null
 )
 {
+
+
+    // Checks that the title is filled in and the coordinates are valid
     fun validate() {
         require(title.isNotBlank()) {
             "Title must not be empty."

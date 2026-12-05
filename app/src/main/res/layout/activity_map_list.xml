@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Layout for viewing saved experiences on a map and showing the selected experience's details. -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
@@ -16,6 +17,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
+
+    <!-- Show saved experiences as pins on the map. -->
     <TextView
         android:id="@+id/mapTitleText"
         android:layout_width="0dp"
@@ -29,6 +32,8 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/mapList" />
 
+
+    <!-- Show the selected experience's description. -->
     <TextView
         android:id="@+id/mapDescText"
         android:layout_width="0dp"
@@ -38,6 +43,8 @@
         app:layout_constraintEnd_toEndOf="@id/mapTitleText"
         app:layout_constraintTop_toBottomOf="@id/mapTitleText" />
 
+
+    <!-- Show the selected experience's photo, if it has one. -->
     <ImageView
         android:id="@+id/mapImageView"
         android:layout_width="0dp"
@@ -52,6 +59,7 @@
         app:layout_constraintBottom_toTopOf="@id/backToMenuButton" />
 
 
+    <!-- Return to the main menu. -->
     <Button
         android:id="@+id/backToMenuButton"
         android:layout_width="wrap_content"

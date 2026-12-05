@@ -18,6 +18,8 @@ import org.osmdroid.config.Configuration
 import android.widget.Button
 
 
+
+// Shows saved experiences on a map and displays the selected pin's details
 class MapListActivity : AppCompatActivity() {
 
     private lateinit var mapView: MapView
@@ -28,6 +30,8 @@ class MapListActivity : AppCompatActivity() {
 
     private lateinit var imgPlace: ImageView
 
+
+    // Sets up the map, the details panel and the Back to Menu button
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -54,9 +58,12 @@ class MapListActivity : AppCompatActivity() {
         loadMarkers()
     }
 
+
+    // Places pins using saved coordinates and centres the map on the first pin
     private fun loadMarkers() {
         var firstPosition: GeoPoint? = null
 
+        // Add a map pin for each saved experience
         AppData.experiences.findAll().forEach { experience ->
             val latitude = experience.latitude ?: return@forEach
             val longitude = experience.longitude ?: return@forEach
@@ -69,7 +76,7 @@ class MapListActivity : AppCompatActivity() {
             marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
 
             marker.setOnMarkerClickListener { _, _ ->
-                displayExperience(experience)
+                displayExperience(experience) // Show the details for the pin the user tapped
                 true
             }
 
@@ -88,33 +95,42 @@ class MapListActivity : AppCompatActivity() {
         mapView.invalidate()
     }
 
+
+    // Shows the selected experience's title, description and photo
     private fun displayExperience(experience: TravelExperienceModel) {
         txtTitle.text = experience.title
         txtDescription.text = experience.description
 
         val imageUri = experience.imageUri
         if (imageUri.isNullOrBlank()) {
-            imgPlace.setImageDrawable(null)
+            imgPlace.setImageDrawable(null)  // Clear the previous photo if this experience has none
         } else {
             imgPlace.setImageURI(Uri.parse(imageUri))
         }
     }
 
+
+    // Resumes the map when the screen becomes active
     override fun onResume() {
         super.onResume()
         mapView.onResume()
     }
 
+    // Pauses the map when the screen goes into the background
     override fun onPause() {
         super.onPause()
         mapView.onPause()
     }
 
+
+    // Releases the map's resources when the screen closes
     override fun onDestroy() {
         mapView.onDetach()
         super.onDestroy()
     }
 
+
+    // Clears cached map tiles when Android reports low memory
     override fun onLowMemory() {
         super.onLowMemory()
         mapView.tileProvider.clearTileCache()
